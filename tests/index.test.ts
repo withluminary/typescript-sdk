@@ -5,6 +5,15 @@ import { APIPromise } from 'withluminary/core/api-promise';
 import util from 'node:util';
 import Luminary from 'withluminary';
 import { APIUserAbortError } from 'withluminary';
+const withMockOAuth =
+  (fn: typeof defaultFetch): typeof defaultFetch =>
+  async (url, init) => {
+    if (String(url).includes('/oauth2/token')) {
+      return mockTokenFetch(url, init);
+    }
+    return fn(url, init);
+  };
+
 const defaultFetch = fetch;
 const mockTokenFetch: typeof defaultFetch = async (url, init) => {
   const urlStr = String(url);
@@ -301,7 +310,7 @@ describe('instantiate client', () => {
       baseURL: process.env['TEST_API_BASE_URL'] ?? 'http://127.0.0.1:4010',
       clientID: 'My Client ID',
       clientSecret: 'My Client Secret',
-      fetch: (...args) => {
+      fetch: withMockOAuth((...args) => {
         return new Promise((resolve, reject) =>
           setTimeout(
             () =>
@@ -311,7 +320,7 @@ describe('instantiate client', () => {
             300,
           ),
         );
-      },
+      }),
     });
 
     const controller = new AbortController();
@@ -382,13 +391,13 @@ describe('instantiate client', () => {
     test('empty env variable', () => {
       process.env['LUMINARY_BASE_URL'] = ''; // empty
       const client = new Luminary({ clientID: 'My Client ID', clientSecret: 'My Client Secret' });
-      expect(client.baseURL).toEqual('https://My-Subdomain.withluminary.com/api/public/v1');
+      expect(client.baseURL).toEqual('https://lum.withluminary.com/api/public/v1');
     });
 
     test('blank env variable', () => {
       process.env['LUMINARY_BASE_URL'] = '  '; // blank
       const client = new Luminary({ clientID: 'My Client ID', clientSecret: 'My Client Secret' });
-      expect(client.baseURL).toEqual('https://My-Subdomain.withluminary.com/api/public/v1');
+      expect(client.baseURL).toEqual('https://lum.withluminary.com/api/public/v1');
     });
   });
 
@@ -623,7 +632,7 @@ describe('retries', () => {
       clientID: 'My Client ID',
       clientSecret: 'My Client Secret',
       timeout: 10,
-      fetch: testFetch,
+      fetch: withMockOAuth(testFetch),
     });
 
     expect(await client.request({ path: '/foo', method: 'get' })).toEqual({ a: 1 });
@@ -657,7 +666,7 @@ describe('retries', () => {
     const client = new Luminary({
       clientID: 'My Client ID',
       clientSecret: 'My Client Secret',
-      fetch: testFetch,
+      fetch: withMockOAuth(testFetch),
       maxRetries: 4,
     });
 
@@ -686,7 +695,7 @@ describe('retries', () => {
     const client = new Luminary({
       clientID: 'My Client ID',
       clientSecret: 'My Client Secret',
-      fetch: testFetch,
+      fetch: withMockOAuth(testFetch),
       maxRetries: 4,
     });
 
@@ -720,7 +729,7 @@ describe('retries', () => {
     const client = new Luminary({
       clientID: 'My Client ID',
       clientSecret: 'My Client Secret',
-      fetch: testFetch,
+      fetch: withMockOAuth(testFetch),
       maxRetries: 4,
       defaultHeaders: { 'X-Stainless-Retry-Count': null },
     });
@@ -754,7 +763,7 @@ describe('retries', () => {
     const client = new Luminary({
       clientID: 'My Client ID',
       clientSecret: 'My Client Secret',
-      fetch: testFetch,
+      fetch: withMockOAuth(testFetch),
       maxRetries: 4,
     });
 
@@ -789,7 +798,7 @@ describe('retries', () => {
     const client = new Luminary({
       clientID: 'My Client ID',
       clientSecret: 'My Client Secret',
-      fetch: testFetch,
+      fetch: withMockOAuth(testFetch),
     });
 
     expect(await client.request({ path: '/foo', method: 'get' })).toEqual({ a: 1 });
@@ -823,7 +832,7 @@ describe('retries', () => {
     const client = new Luminary({
       clientID: 'My Client ID',
       clientSecret: 'My Client Secret',
-      fetch: testFetch,
+      fetch: withMockOAuth(testFetch),
     });
 
     expect(await client.request({ path: '/foo', method: 'get' })).toEqual({ a: 1 });
