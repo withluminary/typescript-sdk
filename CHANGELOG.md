@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/withluminary/typescript-sdk/compare/v0.5.2...v0.5.3) (2026-12-04)
+
+
+### Documentation
+
+* update README title and description for trademark filing ([#20](https://github.com/withluminary/typescript-sdk/issues/20)) ([2c9b819](https://github.com/withluminary/typescript-sdk/commit/2c9b819dd8c136dfd385d86e97220985a27ebc81))
+
 ## 0.5.2 (2026-08-06)
 
 Full Changelog: [v0.5.1...v0.5.2](https://github.com/withluminary/typescript-sdk/compare/v0.5.1...v0.5.2)
