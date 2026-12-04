@@ -1,8 +1,10 @@
-# Luminary SDK for TypeScript
+# Luminary™ SDK for TypeScript
+
+<img width="198" height="51" alt="image" src="https://github.com/user-attachments/assets/1dc6a705-7675-4d58-b6c3-10a7a1cbb9c5" />
 
 [![NPM version](<https://img.shields.io/npm/v/withluminary.svg?label=npm%20(stable)>)](https://npmjs.org/package/withluminary) ![npm bundle size](https://img.shields.io/bundlephobia/minzip/withluminary)
 
-Luminary SDK for TypeScript. Installable software for estate planning, trust planning, and charitable gift planning: collect, edit, organize, transmit, store, and share data; automate business processes and manage workflows.
+Luminary™ SDK for TypeScript. Installable software for estate planning, trust planning, and charitable gift planning: collect, edit, organize, transmit, store, and share data; automate business processes and manage workflows.
 
 This library provides convenient access to the Luminary REST API from server-side TypeScript or JavaScript.
 
