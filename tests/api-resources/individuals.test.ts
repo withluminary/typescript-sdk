@@ -37,6 +37,7 @@ describe('resource individuals', () => {
       country: 'x',
       date_of_birth: '2019-12-27',
       email: 'dev@stainless.com',
+      external_id: 'crm-individual-12345',
       is_beneficiary: true,
       is_deceased: true,
       is_grantor: true,
@@ -94,6 +95,7 @@ describe('resource individuals', () => {
         {
           after: 'eyJpZCI6ImhvdXNlaG9sZF8wMUFSWjNOREVLVFNWNFJSRkZRNjlHNUZBViJ9',
           before: 'eyJpZCI6ImhvdXNlaG9sZF8wMUFSWjNOREVLVFNWNFJSRkZRNjlHNUZBViJ9',
+          external_id: 'x',
           household_id: 'household_id',
           is_primary: true,
           limit: 1,
