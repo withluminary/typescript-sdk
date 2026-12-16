@@ -290,6 +290,12 @@ export namespace HouseholdCreateParams {
     email?: string | null;
 
     /**
+     * Customer-supplied identifier from an external system. Unique within the caller's
+     * tenant when set.
+     */
+    external_id?: string | null;
+
+    /**
      * @deprecated Deprecated. This field is accepted for compatibility and ignored.
      */
     is_beneficiary?: boolean;

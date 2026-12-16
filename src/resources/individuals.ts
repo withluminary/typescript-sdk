@@ -183,6 +183,12 @@ export interface Individual {
   email?: string | null;
 
   /**
+   * Customer-supplied identifier from an external system. Unique within the caller's
+   * tenant when set.
+   */
+  external_id?: string | null;
+
+  /**
    * Middle name of the individual
    */
   middle_name?: string | null;
@@ -253,6 +259,12 @@ export interface IndividualCreateParams {
    * Email address
    */
   email?: string | null;
+
+  /**
+   * Customer-supplied identifier from an external system. Unique within the caller's
+   * tenant when set.
+   */
+  external_id?: string | null;
 
   /**
    * @deprecated Deprecated. This field is accepted for compatibility and ignored.
@@ -343,6 +355,12 @@ export interface IndividualUpdateParams {
   email?: string | null;
 
   /**
+   * Customer-supplied identifier from an external system. Unique within the caller's
+   * tenant when set. Send null to clear.
+   */
+  external_id?: string | null;
+
+  /**
    * First name of the individual
    */
   first_name?: string;
@@ -405,6 +423,11 @@ export interface IndividualUpdateParams {
 }
 
 export interface IndividualListParams extends CursorPaginationParams {
+  /**
+   * Filter by external ID (exact match within the caller's tenant)
+   */
+  external_id?: string;
+
   /**
    * Filter individuals by household ID
    */
