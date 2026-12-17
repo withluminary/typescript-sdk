@@ -95,7 +95,9 @@ export interface DocumentSummary {
   updated_at: string;
 
   /**
-   * Indicates if the summary was AI-generated or user-entered
+   * Indicates how the summary was created. AI_AUTO: AI generated it automatically,
+   * such as on upload. AI_USER_INVOKED: AI generated it when a user asked. USER: a
+   * user wrote or edited it.
    */
   entry_mode?: DocumentSummaryEntryMode;
 
@@ -106,9 +108,11 @@ export interface DocumentSummary {
 }
 
 /**
- * Indicates if the summary was AI-generated or user-entered
+ * Indicates how the summary was created. AI_AUTO: AI generated it automatically,
+ * such as on upload. AI_USER_INVOKED: AI generated it when a user asked. USER: a
+ * user wrote or edited it.
  */
-export type DocumentSummaryEntryMode = 'AI_AUTO' | 'USER';
+export type DocumentSummaryEntryMode = 'AI_AUTO' | 'AI_USER_INVOKED' | 'USER';
 
 /**
  * Format of the summary content
@@ -144,7 +148,9 @@ export interface DocumentSummaryUpdateParams {
   display_name?: string;
 
   /**
-   * Indicates if the summary was AI-generated or user-entered
+   * Indicates how the summary was created. AI_AUTO: AI generated it automatically,
+   * such as on upload. AI_USER_INVOKED: AI generated it when a user asked. USER: a
+   * user wrote or edited it.
    */
   entry_mode?: DocumentSummaryEntryMode;
 
