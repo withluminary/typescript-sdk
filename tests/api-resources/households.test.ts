@@ -40,6 +40,7 @@ describe('resource households', () => {
           country: 'x',
           date_of_birth: '2019-12-27',
           email: 'dev@stainless.com',
+          external_id: 'crm-individual-12345',
           is_beneficiary: true,
           is_deceased: true,
           is_trustee: true,
