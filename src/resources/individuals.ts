@@ -107,8 +107,7 @@ export interface Individual {
   household_id: string;
 
   /**
-   * Whether this client profile should be an eligible beneficiary for entities and
-   * gifts
+   * @deprecated Deprecated. This field always returns true.
    */
   is_beneficiary: boolean;
 
@@ -129,7 +128,7 @@ export interface Individual {
   is_primary: boolean;
 
   /**
-   * Whether this client profile should be an eligible trustee for entities
+   * @deprecated Deprecated. This field always returns true.
    */
   is_trustee: boolean;
 
@@ -182,6 +181,12 @@ export interface Individual {
    * Email address
    */
   email?: string | null;
+
+  /**
+   * Customer-supplied identifier from an external system. Unique within the caller's
+   * tenant when set.
+   */
+  external_id?: string | null;
 
   /**
    * Middle name of the individual
@@ -256,8 +261,13 @@ export interface IndividualCreateParams {
   email?: string | null;
 
   /**
-   * Whether this client profile should be an eligible beneficiary for entities and
-   * gifts
+   * Customer-supplied identifier from an external system. Unique within the caller's
+   * tenant when set.
+   */
+  external_id?: string | null;
+
+  /**
+   * @deprecated Deprecated. This field is accepted for compatibility and ignored.
    */
   is_beneficiary?: boolean;
 
@@ -278,7 +288,7 @@ export interface IndividualCreateParams {
   is_primary?: boolean;
 
   /**
-   * Whether this client profile should be an eligible trustee for entities
+   * @deprecated Deprecated. This field is accepted for compatibility and ignored.
    */
   is_trustee?: boolean;
 
@@ -345,13 +355,18 @@ export interface IndividualUpdateParams {
   email?: string | null;
 
   /**
+   * Customer-supplied identifier from an external system. Unique within the caller's
+   * tenant when set. Send null to clear.
+   */
+  external_id?: string | null;
+
+  /**
    * First name of the individual
    */
   first_name?: string;
 
   /**
-   * Whether this client profile should be an eligible beneficiary for entities and
-   * gifts
+   * @deprecated Deprecated. This field is accepted for compatibility and ignored.
    */
   is_beneficiary?: boolean;
 
@@ -372,7 +387,7 @@ export interface IndividualUpdateParams {
   is_primary?: boolean;
 
   /**
-   * Whether this client profile should be an eligible trustee for entities
+   * @deprecated Deprecated. This field is accepted for compatibility and ignored.
    */
   is_trustee?: boolean;
 
@@ -408,6 +423,11 @@ export interface IndividualUpdateParams {
 }
 
 export interface IndividualListParams extends CursorPaginationParams {
+  /**
+   * Filter by external ID (exact match within the caller's tenant)
+   */
+  external_id?: string;
+
   /**
    * Filter individuals by household ID
    */
